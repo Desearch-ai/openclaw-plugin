@@ -4,6 +4,7 @@
 
 - Publish on npm as `openclaw-plugin-desearch`. No change to search behavior.
 - Links to desearch.ai and the Console carry referral tags.
+- Search through the Desearch MCP `search-api` tool; snippets come from its best matching passage.
 
 ## 0.1.0
 

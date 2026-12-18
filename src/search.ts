@@ -6,7 +6,7 @@ export const MCP_URL = 'https://mcp.desearch.ai/mcp';
 export type SearchResult = { title: string; url: string; snippet?: string };
 export type McpReply = { isError?: boolean; content?: Array<{ type: string; text?: string }> };
 
-// Only the public web-search MCP tool is exposed. Search logic stays on the server.
+// Only the public search-api MCP tool is called. Search logic stays on the server.
 export async function callWebSearch(query: string, apiKey: string, signal: AbortSignal): Promise<McpReply> {
   const transport = new StreamableHTTPClientTransport(new URL(MCP_URL), {
     requestInit: { headers: { 'x-api-key': apiKey }, redirect: 'error' },
@@ -15,7 +15,7 @@ export async function callWebSearch(query: string, apiKey: string, signal: Abort
   const client = new Client({ name: 'desearch-openclaw-plugin', version: '0.1.1' });
   try {
     await client.connect(transport, { signal, timeout: 30_000 });
-    const reply = await client.callTool({ name: 'web-search', arguments: { query } }, undefined, { signal, timeout: 30_000 });
+    const reply = await client.callTool({ name: 'search-api', arguments: { query, count: 10 } }, undefined, { signal, timeout: 30_000 });
     if (!('content' in reply) || !Array.isArray(reply.content)) throw new Error('Missing MCP content');
     return { isError: reply.isError === true, content: reply.content.filter((item): item is { type: string; text?: string } => !!item && typeof item === 'object' && 'type' in item) };
   } finally {
@@ -28,14 +28,16 @@ export function parseResults(reply: McpReply, count: number): SearchResult[] {
   const text = reply.content?.find(item => item.type === 'text')?.text;
   if (!text) throw new Error('Missing MCP content');
   const body: unknown = JSON.parse(text);
-  const data = body && typeof body === 'object' && 'data' in body ? body.data : undefined;
+  const data = body && typeof body === 'object' ? ('results' in body ? body.results : 'data' in body ? body.data : undefined) : undefined;
   if (!Array.isArray(data)) throw new Error('Invalid MCP result');
   return data.filter((row): row is Record<string, unknown> => !!row && typeof row === 'object')
     .flatMap(row => {
       const url = typeof row.link === 'string' ? row.link : row.url;
       if (typeof url !== 'string' || typeof row.title !== 'string') return [];
       try { if (!['https:', 'http:'].includes(new URL(url).protocol)) return []; } catch { return []; }
-      return [{ title: row.title, url, ...(typeof row.snippet === 'string' ? { snippet: row.snippet } : {}) }];
+      const snippet = typeof row.snippet === 'string' ? row.snippet
+        : Array.isArray(row.highlights) && typeof row.highlights[0] === 'string' ? row.highlights[0].slice(0, 500) : undefined;
+      return [{ title: row.title, url, ...(snippet === undefined ? {} : { snippet }) }];
     }).slice(0, count);
 }
 
