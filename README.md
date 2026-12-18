@@ -10,16 +10,24 @@ Use Desearch as OpenClaw's `web_search` provider. This plugin forwards searches 
 
 ## Install
 
-After the package is published, install the exact version from npm:
+Install the exact version from npm:
 
 ```sh
 openclaw plugins install npm:openclaw-plugin-desearch@0.1.1 --accept-capabilities
 ```
 
+Or install from ClawHub:
+
+```sh
+openclaw plugins install clawhub:@desearch-ai/openclaw-plugin@0.1.2 --accept-capabilities
+```
+
+`@desearch-ai/openclaw-plugin` is the ClawHub id of this plugin. It is not an npm package; on npm the plugin is `openclaw-plugin-desearch`.
+
 For a local reviewed tarball:
 
 ```sh
-openclaw plugins install npm-pack:./openclaw-plugin-desearch-0.1.1.tgz --force --accept-capabilities
+openclaw plugins install npm-pack:./desearch-ai-openclaw-plugin-0.1.2.tgz --force --accept-capabilities
 ```
 
 Enable the plugin and select the provider:
@@ -77,5 +85,14 @@ npm run smoke
 ```
 
 The smoke script runs the registered provider against the live MCP service, then verifies that a randomly generated invalid key fails without leaking into output. Tests cover registration, mapping, count bounds, input rejection, missing credentials, malformed and failed upstream replies, cancellation, stale callers, and credential configuration hooks.
+
+Validate the ClawHub package with ClawHub CLI 0.27.0 before publishing. Set `SOURCE_REPO` to the public source repository URL and `SOURCE_COMMIT` to its exact reviewed commit SHA before running the dry run:
+
+```sh
+clawhub package validate .
+clawhub package publish ../artifacts/desearch-ai-openclaw-plugin-0.1.2.tgz --family code-plugin --owner desearch-ai --source-repo "$SOURCE_REPO" --source-commit "$SOURCE_COMMIT" --dry-run
+```
+
+The dry run creates no release. Publication requires the `desearch-ai` ClawHub publisher, which matches the package scope.
 
 SDK and registry references: [building plugins](https://docs.openclaw.ai/plugins/building-plugins), [provider media and search](https://docs.openclaw.ai/plugins/sdk-provider-plugins/media-and-search), [package metadata](https://docs.openclaw.ai/plugins/sdk-setup), [ClawHub publishing](https://docs.openclaw.ai/clawhub/publishing).

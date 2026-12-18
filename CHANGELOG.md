@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.2
+
+- ClawHub build under the ClawHub id `@desearch-ai/openclaw-plugin`. The README points to the npm package `openclaw-plugin-desearch`. No change to search behavior.
+
 ## 0.1.1
 
 - Publish on npm as `openclaw-plugin-desearch`. No change to search behavior.

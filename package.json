@@ -1,6 +1,6 @@
 {
-  "name": "openclaw-plugin-desearch",
-  "version": "0.1.1",
+  "name": "@desearch-ai/openclaw-plugin",
+  "version": "0.1.2",
   "description": "Desearch web_search provider for OpenClaw, backed by the Desearch MCP service.",
   "type": "module",
   "license": "MIT",

@@ -12,7 +12,7 @@ export async function callWebSearch(query: string, apiKey: string, signal: Abort
     requestInit: { headers: { 'x-api-key': apiKey }, redirect: 'error' },
     reconnectionOptions: { maxRetries: 0, initialReconnectionDelay: 1000, maxReconnectionDelay: 1000, reconnectionDelayGrowFactor: 1 },
   });
-  const client = new Client({ name: 'desearch-openclaw-plugin', version: '0.1.1' });
+  const client = new Client({ name: 'desearch-openclaw-plugin', version: '0.1.2' });
   try {
     await client.connect(transport, { signal, timeout: 30_000 });
     const reply = await client.callTool({ name: 'web-search', arguments: { query } }, undefined, { signal, timeout: 30_000 });
