@@ -6,7 +6,7 @@ Use Desearch as OpenClaw's `web_search` provider. This plugin forwards searches 
 
 - OpenClaw **2026.11.10**. The experimental provider SDK is pinned to this tested release.
 - Node **24.22.1+** on the 24.x line, or **26.12.1+**.
-- A [Desearch API key](https://console.desearch.ai/api-keys) and an available Desearch balance. Usage is billed by Desearch; see [current pricing](https://desearch.ai/pricing).
+- A [Desearch API key](https://console.desearch.ai/api-keys?utm_source=npm&utm_medium=referral) and an available Desearch balance. Usage is billed by Desearch; see [current pricing](https://desearch.ai/pricing?utm_source=npm&utm_medium=referral).
 
 ## Install
 
@@ -48,7 +48,7 @@ Ask the agent to search the web, or call `web_search` with:
 
 The plugin sends your query and API key only to `https://mcp.desearch.ai/mcp`, using the `x-api-key` header and the MCP `web-search` tool. It does not call other MCP tools, store keys, cache queries, or add automatic retries. Redirects are rejected. Each search has a 30-second deadline and respects caller cancellation.
 
-Missing credentials return setup guidance. Authentication, balance, network, malformed upstream response, and cancellation failures return a fixed provider error without remote response bodies. Input errors are rejected before the network request. Review [Desearch's privacy policy](https://desearch.ai/privacy).
+Missing credentials return setup guidance. Authentication, balance, network, malformed upstream response, and cancellation failures return a fixed provider error without remote response bodies. Input errors are rejected before the network request. Review [Desearch's privacy policy](https://desearch.ai/privacy?utm_source=npm&utm_medium=referral).
 
 ## Disable
 

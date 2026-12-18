@@ -4,7 +4,7 @@
   "description": "Desearch web_search provider for OpenClaw, backed by the Desearch MCP service.",
   "type": "module",
   "license": "MIT",
-  "homepage": "https://desearch.ai",
+  "homepage": "https://desearch.ai/?utm_source=npm&utm_medium=referral",
   "repository": { "type": "git", "url": "git+https://github.com/Desearch-ai/openclaw-plugin.git" },
   "bugs": { "url": "https://github.com/Desearch-ai/openclaw-plugin/issues" },
   "files": ["dist", "openclaw.plugin.json", "README.md", "LICENSE", "CHANGELOG.md"],

@@ -75,3 +75,16 @@ test('package metadata uses the unscoped npm name and the declared plugin id', a
   assert.equal(manifest.id, 'desearch-web-search');
   assert.deepEqual(manifest.contracts.webSearchProviders, ['desearch']);
 });
+test('every desearch.ai link carries utm_source=npm and utm_medium=referral', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const files = ['../README.md', '../package.json', '../dist/index.js', '../dist/search.js'];
+  let seen = 0;
+  for (const f of files) {
+    const text = await readFile(new URL(f, import.meta.url), 'utf8');
+    for (const url of text.match(/https:\/\/(?:console\.)?desearch\.ai[^\s)'"`]*/g) ?? []) {
+      seen++;
+      assert.match(url, /[?&]utm_source=npm&utm_medium=referral$/, url);
+    }
+  }
+  assert.ok(seen >= 5);
+});

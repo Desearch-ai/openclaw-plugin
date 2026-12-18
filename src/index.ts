@@ -11,7 +11,7 @@ export function createDesearchProvider(): Provider {
   return {
     id: 'desearch', label: 'Desearch', hint: 'Web search through the Desearch MCP service',
     credentialLabel: 'Desearch API key', envVars: ['DESEARCH_API_KEY'], placeholder: 'Desearch API key',
-    signupUrl: 'https://console.desearch.ai/api-keys', docsUrl: 'https://github.com/Desearch-ai/mcp-desearch',
+    signupUrl: 'https://console.desearch.ai/api-keys?utm_source=npm&utm_medium=referral', docsUrl: 'https://github.com/Desearch-ai/mcp-desearch',
     credentialPath: `plugins.entries.${pluginId}.config.webSearch.apiKey`,
     getCredentialValue: config => object(config?.desearch).apiKey,
     setCredentialValue: (config, value) => { config.desearch = { ...object(config.desearch), apiKey: value }; },
