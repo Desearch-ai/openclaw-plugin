@@ -88,3 +88,14 @@ test('every desearch.ai link carries utm_source=clawhub and utm_medium=referral'
   }
   assert.ok(seen >= 5);
 });
+test('maps search-api results with highlights as snippets', async () => {
+  const output = await search({ query: 'example', count: 2 }, 'test', undefined, async () => ({ content: [
+    { type: 'text', text: JSON.stringify({ results: [{ title: 'A', url: 'https://a.example', highlights: ['x'.repeat(800)] }, { title: 'B', url: 'https://b.example' }, { title: 'C', url: 'https://c.example' }] }) },
+    { type: 'text', text: 'Cost line' }] }));
+  assert.equal(output.kind, 'results');
+  assert.equal(output.count, 2);
+  assert.equal(output.results[0].url, 'https://a.example');
+  assert.match(output.results[0].snippet, /x{500}/);
+  assert.doesNotMatch(output.results[0].snippet, /x{501}/);
+  assert.equal(output.results[1].snippet, undefined);
+});

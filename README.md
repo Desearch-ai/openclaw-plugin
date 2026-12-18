@@ -54,7 +54,7 @@ Ask the agent to search the web, or call `web_search` with:
 
 ## Data and failure behavior
 
-The plugin sends your query and API key only to `https://mcp.desearch.ai/mcp`, using the `x-api-key` header and the MCP `web-search` tool. It does not call other MCP tools, store keys, cache queries, or add automatic retries. Redirects are rejected. Each search has a 30-second deadline and respects caller cancellation.
+The plugin sends your query and API key only to `https://mcp.desearch.ai/mcp`, using the `x-api-key` header and the MCP `search-api` tool. It does not call other MCP tools, store keys, cache queries, or add automatic retries. Redirects are rejected. Each search has a 30-second deadline and respects caller cancellation.
 
 Missing credentials return setup guidance. Authentication, balance, network, malformed upstream response, and cancellation failures return a fixed provider error without remote response bodies. Input errors are rejected before the network request. Review [Desearch's privacy policy](https://desearch.ai/privacy?utm_source=clawhub&utm_medium=referral).
 
