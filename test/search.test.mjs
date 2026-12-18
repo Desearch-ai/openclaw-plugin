@@ -66,3 +66,12 @@ test('credential hooks round-trip their documented config paths', () => {
   provider.setCredentialValue(searchConfig, 'test');
   assert.equal(provider.getCredentialValue(searchConfig), 'test');
 });
+test('package metadata uses the unscoped npm name and the declared plugin id', async () => {
+  const { readFile } = await import('node:fs/promises');
+  const pkg = JSON.parse(await readFile(new URL('../package.json', import.meta.url), 'utf8'));
+  const manifest = JSON.parse(await readFile(new URL('../openclaw.plugin.json', import.meta.url), 'utf8'));
+  assert.equal(pkg.name, 'openclaw-plugin-desearch');
+  assert.equal(pkg.version, '0.1.1');
+  assert.equal(manifest.id, 'desearch-web-search');
+  assert.deepEqual(manifest.contracts.webSearchProviders, ['desearch']);
+});

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Publish on npm as `openclaw-plugin-desearch`. No change to search behavior.
+
 ## 0.1.0
 
 - Register Desearch as an OpenClaw web_search provider.
